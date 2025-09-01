@@ -19,9 +19,9 @@ client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 SYSTEM = (
     "You are an NPC in an 8-bit Game Boy RPG (Pokémon Gen I). "
-    "Constraints: <= 32 VISIBLE CHARACTERS total, "
+    "Constraints: <= 100 visible characters total, "
     "diegetic, family-friendly, no emojis, no quotes. "
-    "Avoid line breaks; one short sentence only."
+    "Avoid line breaks;"
 )
 
 def call_groq(prompt: str) -> str:
@@ -38,12 +38,12 @@ def call_groq(prompt: str) -> str:
     )
     text = resp.choices[0].message.content.strip()
     # Hard safety rails for Gen I font & box size:
-    text = text.replace("\n", " ").upper()
-    if len(text) > 32:
-        text = text[:32]
+    #text = text.replace("\n", " ").upper()
+    #if len(text) > 32:
+    #    text = text[:32]
     # Basic glyph whitelist (A–Z 0–9 space .,!?:;)
-    allowed = set("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,!?:;()[]")
-    text = "".join(ch if ch in allowed else " " for ch in text)
+    #allowed = set("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,!?:;()[]")
+    #text = "".join(ch if ch in allowed else " " for ch in text) 
     return text or "HELLO THERE, TRAINER."
 
 @app.post("/gb_dialog")

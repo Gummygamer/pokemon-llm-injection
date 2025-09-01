@@ -14,9 +14,10 @@ local BURST_FRAMES = 8      -- small safety burst so we win any race with the en
 
 -- ====== LLM FETCH & WRAPPING POLICY ======
 local MAX_CHARS_PER_FETCH = 100  -- fewer API calls
-local PROMPT = [[POKEMON BLUE MOM: WRITE AN IN-UNIVERSE REPLY.
-SIMPLE WORDS. NO PUNCTUATION EXCEPT SPACES.
-RETURN ABOUT ]]..tostring(MAX_CHARS_PER_FETCH)..[[ CHARACTERS TOTAL.]]
+local PROMPT = [[Pokemon Blue Mom write an in universe reply  
+Simple words no punctuation except spaces  
+Return about ]]..tostring(MAX_CHARS_PER_FETCH)..[[ characters total]]
+
 
 -- Gen I tiles: A..Z + space (safe). Add digits if you want.
 local function enc16(s)
