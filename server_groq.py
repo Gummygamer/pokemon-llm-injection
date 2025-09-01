@@ -33,17 +33,17 @@ def call_groq(prompt: str) -> str:
             {"role": "system", "content": SYSTEM},
             {"role": "user", "content": prompt},
         ],
-        max_tokens=40,          # keep it short
+        #max_tokens=40,          # keep it short
         temperature=0.7,
     )
     text = resp.choices[0].message.content.strip()
     # Hard safety rails for Gen I font & box size:
-    #text = text.replace("\n", " ").upper()
+    text = text.replace("\n", " ").upper()
     #if len(text) > 32:
     #    text = text[:32]
     # Basic glyph whitelist (A–Z 0–9 space .,!?:;)
-    #allowed = set("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,!?:;()[]")
-    #text = "".join(ch if ch in allowed else " " for ch in text) 
+    allowed = set("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,!?:;()[]")
+    text = "".join(ch if ch in allowed else " " for ch in text) 
     return text or "HELLO THERE, TRAINER."
 
 @app.post("/gb_dialog")
