@@ -3,18 +3,18 @@
 
 memory.usememorydomain("System Bus")
 
-local WTM  = 0xC3A0         -- wTileMap base
+local WTM  = 0xC3A0 - 8        -- wTileMap base
 local HTXT = 0xFF8C         -- hTextID (textbox change detector)
 
 -- === ADJUST THESE ===
-local ROW1 = 10              -- first line row in wTileMap (0..31). You reported 8 works.
-local ROW2 = 11              -- second line row (usually ROW1+1)
+local ROW1 = 9              -- first line row in wTileMap (0..31). You reported 8 works.
+local ROW2 = 10              -- second line row (usually ROW1+1)
 local COL  = 1              -- left column (0..31-16). Try 2 or 3 to clear the border.
 local BURST_FRAMES = 6      -- small safety burst so we win any race with the engine
 
 -- ====== LLM FETCH & WRAPPING POLICY ======
-local MAX_CHARS_PER_FETCH = 180  -- ~11 lines @ 16 chars; fewer API calls
-local PROMPT = [[POKEMON BLUE NPC: WRITE AN IN-UNIVERSE REPLY.
+local MAX_CHARS_PER_FETCH = 100  -- fewer API calls
+local PROMPT = [[POKEMON BLUE MOM: WRITE AN IN-UNIVERSE REPLY.
 SIMPLE WORDS. NO PUNCTUATION EXCEPT SPACES.
 RETURN ABOUT ]]..tostring(MAX_CHARS_PER_FETCH)..[[ CHARACTERS TOTAL.]]
 
