@@ -10,7 +10,7 @@ local HTXT = 0xFF8C         -- hTextID (textbox change detector)
 local ROW1 = 9              -- first line row in wTileMap (0..31). You reported 8 works.
 local ROW2 = 10              -- second line row (usually ROW1+1)
 local COL  = 1              -- left column (0..31-16). Try 2 or 3 to clear the border.
-local BURST_FRAMES = 6      -- small safety burst so we win any race with the engine
+local BURST_FRAMES = 8      -- small safety burst so we win any race with the engine
 
 -- ====== LLM FETCH & WRAPPING POLICY ======
 local MAX_CHARS_PER_FETCH = 100  -- fewer API calls
